@@ -5,7 +5,7 @@
 		<!-- Basic -->
 		<meta charset="UTF-8">
 
-		<title>MFI | Software</title>
+		<title>MFI | Tax</title>
 		<link rel="icon" type="image/x-icon" href="/assets/img/favicon.png">
 		<meta name="csrf-token" content="{{ csrf_token() }}">
 		<!-- Mobile Metas -->
