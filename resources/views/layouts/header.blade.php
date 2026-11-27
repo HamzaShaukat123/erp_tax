@@ -6,7 +6,7 @@
 		<meta charset="UTF-8">
 
 		<!-- <title>MFI | Tax</title> -->
-		 <h1><strong>MFI | Tax</strong></h1>
+		 <title><strong>MFI | Tax</strong></title>
 		<link rel="icon" type="image/x-icon" href="/assets/img/favicon.png">
 		<meta name="csrf-token" content="{{ csrf_token() }}">
 		<!-- Mobile Metas -->
