@@ -523,43 +523,6 @@
                            
                         </ul>
                     </li>
-                    <!-- set admin Role ID here -->
-                    @if(session('user_role')==1)
-                    <li class="nav-parent">
-                        <a class="nav-link" href="#">
-                            <i style="font-size:16px" class="fa fa-gamepad" aria-hidden="true"></i>
-                            <span>Games</span>
-                        </a>
-                        <ul class="nav nav-children">
-                            <li>
-                                <a class="nav-link"   href="{{ route('games.snake')}}">
-                                    Snake
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link"   href="{{ route('games.tictactoe')}}">
-                                    Tic Tac Toe
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link" href="{{ route('games.memory') }}">
-                                    Memory Match
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="nav-link" href="{{ route('games.space_invaders') }}">
-                                    Space Invaders
-                                </a>
-                            </li>
-                            <li>
-                                <a class="nav-link" href="{{ route('games.brick_breaker') }}">
-                                    Brick Breaker
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-                    @endif
                 </ul>	
             </nav>
 		</div>

@@ -695,32 +695,6 @@
 
 
 
-   // Snake Game
-    Route::get('/snake', function () {
-        return view('games.snake');
-    })->name('games.snake');
-
-    // Tic Tac Toe Game
-    Route::get('/tictactoe', function () {
-        return view('games.tictactoe');
-    })->name('games.tictactoe');
-
-    // Memory Game
-    Route::get('/memory', function () {
-        return view('games.memory');
-    })->name('games.memory');
-
-
-    // Space Invaders Game
-    Route::get('/space-invaders', function () {
-        return view('games.space-invaders');
-    })->name('games.space_invaders');
-
-    // Brick Breaker Game
-    Route::get('/brick-breaker', function () {
-        return view('games.brick-breaker');
-    })->name('games.brick_breaker');
-
      
 
 
