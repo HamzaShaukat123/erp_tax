@@ -340,8 +340,8 @@
     });
 
     Route::middleware(['auth'])->group(function () {
-        Route::get('/home', [App\Http\Controllers\HomeController::class, 'index']);
-        Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
+        // Route::get('/home', [App\Http\Controllers\HomeController::class, 'index']);
+        // Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
         Route::get('/backup-database', [App\Http\Controllers\DatabaseBackupController::class, 'backupDatabase'])->name('backup.database');
         Route::get('/backup-files', [App\Http\Controllers\DatabaseBackupController::class, 'downloadZip'])->name('backup.files');
 
@@ -701,7 +701,8 @@
 
      
 
-
+ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index']);
+        Route::get('/', [App\Http\Controllers\HomeController::class, 'index']);
 
 
 
