@@ -4,7 +4,6 @@
 
     Route::get('/login', [App\Http\Controllers\UsersController::class, 'loginScreen'])->name('login');
     Route::post('/login', [App\Http\Controllers\UsersController::class, 'login'])->name('userlogin');
-
     Route::middleware(['guest'])->group(function () {
         Route::get('/login', [App\Http\Controllers\UsersController::class, 'loginScreen'])->name('login');
     });
@@ -408,8 +407,17 @@
 
         Route::post('/keep-alive', function () {
             session()->regenerate();
+
+            \DB::table('users')
+                ->where('id', \Auth::id())
+                ->update(['last_activity' => now()]);
+
             return response()->json(['status' => 'success']);
         })->name('keep-alive');
+
+        Route::post('/heartbeat', [App\Http\Controllers\UsersController::class, 'heartbeat'])->name('heartbeat');
+        Route::post('/offline', [App\Http\Controllers\UsersController::class, 'offline'])->name('offline');
+        Route::get('/active-users', [App\Http\Controllers\UsersController::class, 'getActiveUsers'])->name('active-users');
 
         
         // Dashboard Tabs
