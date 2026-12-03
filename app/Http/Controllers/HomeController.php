@@ -47,10 +47,14 @@ class HomeController extends Controller
             $cash = dash_acc_group::where('group_cod',3)->first();
             $foreign = dash_acc_group::where('group_cod',4)->first();
     
-            $login_users = users::where('is_login', 1)
+
+
+            $login_users = users::where('users.is_login', 1)
+            ->where('users.last_activity', '>=', now()->subMinutes(3))
             ->join('user_roles','user_roles.user_id','=','users.id')
             ->join('roles','roles.id','=','user_roles.role_id')
             ->select('users.name as user_name','roles.name as user_role')
+            ->orderBy('users.name')
             ->get();
     
             $currentDate = Carbon::now();
