@@ -301,9 +301,8 @@ class UsersController extends Controller
             // Regenerate session to ensure security
             $request->session()->regenerate();
     
-            // Update user login status
-            users::where('id', $user->id)->update([
-                'is_login'      => 1,
+            // Mark the user as active (last_activity is used for Active Users and idle logout)
+            DB::table('users')->where('id', $user->id)->update([
                 'last_activity' => now(),
             ]);
     
@@ -406,31 +405,17 @@ class UsersController extends Controller
 
         // DB::table avoids touching updated_at every minute
         DB::table('users')->where('id', $userId)->update([
-            'is_login'      => 1,
             'last_activity' => now(),
         ]);
 
         return response()->noContent();
     }
 
-    // Called by custom.js when the tab is closed (best effort)
-    public function offline(Request $request)
-    {
-        if ($userId = Auth::id()) {
-            DB::table('users')->where('id', $userId)->update([
-                'last_activity' => null,
-            ]);
-        }
-
-        return response()->noContent();
-    }
-
-    // Returns users who are really online (last heartbeat within 3 minutes)
+    // Users with a heartbeat in the last 3 minutes
     public function getActiveUsers()
     {
         $activeUsers = users::join('user_roles', 'user_roles.user_id', '=', 'users.id')
             ->leftJoin('roles', 'roles.id', '=', 'user_roles.role_id')
-            ->where('users.is_login', 1)
             ->where('users.last_activity', '>=', now()->subMinutes(3))
             ->select('users.id', 'users.name', 'roles.name as role_name')
             ->orderBy('users.name')
@@ -441,8 +426,7 @@ class UsersController extends Controller
 
     public function logout(Request $request)
     {
-        users::where('id', session('user_id'))->update([
-            'is_login'      => 0,
+        DB::table('users')->where('id', session('user_id'))->update([
             'last_activity' => null,
         ]);
 
@@ -457,14 +441,9 @@ class UsersController extends Controller
 
     public function logoutBrowser(Request $request)
     {
-        $userId = session('user_id');
-
-        if ($userId) {
-            users::where('id', $userId)->update([
-                'is_login'      => 0,
-                'last_activity' => null,
-            ]);
-        }
+        DB::table('users')->where('id', session('user_id'))->update([
+            'last_activity' => null,
+        ]);
 
         Auth::logout();
         $request->session()->invalidate();
